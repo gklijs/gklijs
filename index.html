@@ -3,33 +3,72 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Gerard Klijs</title>
-    <meta name="description" content="Gerard Klijs, software engineer at Alliander. Java, Kotlin, Rust and Clojure, Kafka and GraphQL.">
-    <meta property="og:title" content="Gerard Klijs">
-    <meta property="og:description" content="Software engineer. Java, Kotlin, Rust, Kafka, GraphQL.">
-    <meta property="og:image" content="https://gklijs.tech/images/avatar.png">
-    <link rel="icon" href="images/avatar.png">
+    <title>Gerard Klijs-Nefkens, software engineer</title>
+    <meta name="description" content="Gerard Klijs-Nefkens, software engineer at Alliander. Maker of skilj, vados and schema_registry_converter. Event sourcing, Rust, Java, Kotlin and Clojure.">
+    <link rel="canonical" href="https://gklijs.tech/">
+    <meta property="og:type" content="profile">
+    <meta property="og:url" content="https://gklijs.tech/">
+    <meta property="og:title" content="Gerard Klijs-Nefkens">
+    <meta property="og:description" content="Software engineer. Event sourcing, Rust, Java, Kotlin and Clojure.">
+    <meta property="og:image" content="https://gklijs.tech/images/og-skyline.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Gerard Klijs-Nefkens, above the skyline of Den Bosch at night">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#0a0d16">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="images/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <link rel="preload" href="fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Gerard Klijs-Nefkens",
+        "alternateName": ["Gerard Klijs", "gklijs"],
+        "url": "https://gklijs.tech/",
+        "image": "https://gklijs.tech/images/avatar.png",
+        "jobTitle": "Software engineer",
+        "worksFor": { "@type": "Organization", "name": "Alliander", "url": "https://www.alliander.com/" },
+        "sameAs": [
+            "https://github.com/gklijs",
+            "https://www.linkedin.com/in/gerard-klijs-416b3744/",
+            "https://hachyderm.io/@gklijs",
+            "https://x.com/gklijs",
+            "https://dev.to/gklijs",
+            "https://blog.gklijs.tech/"
+        ]
+    }
+    </script>
     <style>
+        @font-face {
+            font-family: "Big Shoulders Display";
+            src: url("fonts/big-shoulders-display.woff2") format("woff2");
+            font-weight: 100 900;
+            font-display: swap;
+        }
+
         :root {
-            --bg: #0d1117;
-            --surface: #161b22;
-            --border: #30363d;
-            --text: #e6edf3;
-            --muted: #8b949e;
+            --night: #0b0d13;
+            --bg: #0b0d13;
+            --surface: #14171f;
+            --border: #2c313e;
+            --text: #eeebe7;
+            --muted: #a3a8b8;
             --accent: #f0883e;
-            --accent-2: #58a6ff;
+            --display: "Big Shoulders Display", "Arial Narrow", system-ui, sans-serif;
+            --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
             color-scheme: dark;
         }
 
         @media (prefers-color-scheme: light) {
             :root {
-                --bg: #f6f8fa;
+                --bg: #f5f6f8;
                 --surface: #ffffff;
-                --border: #d0d7de;
-                --text: #1f2328;
-                --muted: #59636e;
-                --accent: #c2410c;
-                --accent-2: #0969da;
+                --border: #d5d9e1;
+                --text: #14171f;
+                --muted: #535a69;
+                --accent: #b5430c;
                 color-scheme: light;
             }
         }
@@ -43,331 +82,426 @@
             font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
         }
 
-        a { color: var(--accent-2); text-decoration: none; }
-        a:hover { text-decoration: underline; }
+        a { color: inherit; text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .2em; text-decoration-thickness: 1px; }
+        a:hover { text-decoration-thickness: 3px; }
+        :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-        main { max-width: 960px; margin: 0 auto; padding: 0 16px 64px; }
+        h1, h2, h3 { font-family: var(--display); line-height: 1.05; margin: 0; text-wrap: balance; }
+        h2 { font-size: clamp(2.2rem, 5vw, 3rem); font-weight: 800; margin-bottom: 24px; }
+        h3 { font-size: 1.6rem; font-weight: 700; }
+        p { margin: 0 0 14px; }
+        .muted { color: var(--muted); }
+        .wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+        main > section { padding-top: 88px; }
 
-        .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+        .skip { position: absolute; left: -999px; top: 8px; z-index: 5; padding: 8px 16px; background: #fff; color: #000; }
+        .skip:focus { left: 8px; }
 
-        /* hero */
+        /* The hero is a night scene in both colour schemes. Batman doesn't do daytime. */
         .hero {
-            display: flex;
-            gap: 32px;
-            align-items: center;
-            padding: 64px 0 40px;
-        }
-
-        .hero img {
-            width: 160px;
-            height: 160px;
-            border-radius: 50%;
-            border: 3px solid var(--accent);
-            flex: none;
-        }
-
-        h1 { margin: 0; font-size: 2.6rem; line-height: 1.1; }
-        .role { color: var(--accent); margin: 8px 0 12px; }
-        .hero p { margin: 0 0 16px; color: var(--muted); max-width: 52ch; }
-
-        .socials { display: flex; flex-wrap: wrap; gap: 8px; }
-
-        .socials a, .tags span {
-            border: 1px solid var(--border);
-            background: var(--surface);
-            border-radius: 999px;
-            padding: 4px 14px;
-            font-size: 0.9rem;
-            color: var(--text);
-        }
-
-        .socials a:hover { border-color: var(--accent-2); text-decoration: none; }
-
-        /* blog feature */
-        .blog {
-            display: block;
             position: relative;
             overflow: hidden;
-            margin: 8px 0 56px;
-            padding: 40px 32px;
-            border-radius: 16px;
-            border: 1px solid var(--accent);
-            background: linear-gradient(135deg, var(--surface), color-mix(in srgb, var(--accent) 18%, var(--surface)));
-            color: var(--text);
-            transition: transform .2s, box-shadow .2s;
+            background: linear-gradient(#0a0d16, #1a1b2e 52%, #5b2f2c 82%, #c0622f 97%);
+            color: #f4f0ea;
         }
 
-        .blog:hover {
-            transform: translateY(-4px) rotate(-.4deg);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, .35);
+        .hero .wrap { position: relative; z-index: 1; display: flex; gap: 36px; align-items: flex-start; padding-top: 72px; }
+        .hero .avatar { width: 148px; height: 148px; border-radius: 50%; border: 3px solid #f0883e; flex: none; }
+        h1 { font-size: clamp(3rem, 8vw, 5.4rem); font-weight: 800; line-height: .92; letter-spacing: -.005em; }
+        h1 span { white-space: nowrap; }
+        .role { margin: 12px 0 18px; font-size: 1.15rem; color: #ffb980; }
+        .hero p { max-width: 54ch; }
+        .hero a { text-decoration-color: #f0883e; }
+        .hero :focus-visible { outline-color: #fff; }
+
+        .socials { display: flex; flex-wrap: wrap; gap: 4px 20px; list-style: none; margin: 0; padding: 0; }
+        .socials a { display: inline-block; padding: 5px 0; }
+
+        .skyline { display: block; position: relative; width: 100%; height: 300px; margin-top: -10px; overflow: visible; pointer-events: none; }
+        .far { fill: #3a2430; } .dom { fill: #2a1d29; } .mid { fill: #1a151f; } .near { fill: var(--night); }
+        .lit { fill: #ffb454; } .dim { fill: #a8612a; } .cold { fill: #9fc3e6; } .star { fill: #f4f0ea; opacity: .55; }
+
+        .signal { pointer-events: auto; cursor: pointer; outline: none; }
+        .signal .lamp { fill: #3d4252; }
+        .signal .glass { fill: #6b7186; }
+        .signal .beam, .signal .cloud { opacity: 0; transition: opacity .25s; }
+        .signal:is(:hover, :focus-visible, .on) :is(.beam, .cloud) { opacity: 1; }
+        .signal:is(:hover, :focus-visible, .on) .glass { fill: #ffe9c0; }
+        .signal:focus-visible .hit { stroke: #fff; stroke-width: 2; }
+
+        /* skilj */
+        .lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+        .lead h3 { font-size: clamp(3.4rem, 9vw, 5rem); font-weight: 800; line-height: .85; margin-bottom: 18px; }
+        .lead ul { margin: 0 0 18px; padding-left: 20px; }
+        .lead li { margin-bottom: 8px; }
+        .lead li::marker { color: var(--accent); }
+
+        .go {
+            display: inline-block;
+            padding: 11px 20px;
+            border-radius: 4px;
+            background: var(--accent);
+            color: var(--bg);
+            font-weight: 650;
             text-decoration: none;
         }
+        .go:hover { background: var(--text); }
+        .links { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; margin: 0; }
 
-        .blog .prompt { color: var(--accent); font-size: .95rem; }
-        .blog h2 { margin: 8px 0; font-size: 2rem; }
-        .blog p { margin: 0 0 16px; color: var(--muted); max-width: 54ch; }
-        .blog .go { color: var(--accent); font-weight: 600; }
-        .blog .go::after { content: " →"; display: inline-block; transition: transform .2s; }
-        .blog:hover .go::after { transform: translateX(6px); }
-
-        .blog { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 28px; align-items: center; }
-
-        .blog .batman {
-            width: 100%;
-            height: auto;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            transform: rotate(3deg);
-            transition: transform .3s;
-        }
-
-        .blog:hover .batman { transform: rotate(-2deg) scale(1.06); }
-
-        .cursor { animation: blink 1s steps(1) infinite; }
-        @keyframes blink { 50% { opacity: 0; } }
-
-        @media (prefers-reduced-motion: reduce) {
-            .blog, .blog .go::after { transition: none; }
-            .cursor { animation: none; }
-            .blog .batman { transition: none; }
-        }
-
-        /* sections */
-        h2.section { font-size: 1.4rem; margin: 48px 0 16px; }
-        h2.section::before { content: "# "; color: var(--accent); }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-            gap: 16px;
-        }
-
-        .card {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 20px;
-            color: var(--text);
-            transition: border-color .2s, transform .2s;
-        }
-
-        a.card:hover { border-color: var(--accent-2); transform: translateY(-2px); text-decoration: none; }
-        .card h3 { margin: 0; font-size: 1.05rem; }
-        .card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
-        .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-        .tags span { padding: 0 10px; font-size: .78rem; color: var(--muted); }
-
-        .talk-video { padding: 0; overflow: hidden; }
-        .talk-video img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
-        .talk-video div { padding: 16px 20px 20px; }
-
-        ul.plain { list-style: none; margin: 0; padding: 0; }
-        ul.plain li { padding: 10px 0; border-bottom: 1px solid var(--border); }
-        ul.plain span { color: var(--muted); font-size: .9rem; }
-
-
-        /* featured project */
-        .feature {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            gap: 32px;
-            align-items: center;
-            padding: 32px;
-            margin-bottom: 16px;
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-        }
-
-        .feature h3 { margin: 0 0 4px; font-size: 1.6rem; }
-        .feature .kicker { color: var(--accent); font-size: .85rem; margin: 0 0 12px; }
-        .feature p { color: var(--muted); margin: 0 0 12px; }
-        .feature ul { color: var(--muted); margin: 0 0 16px; padding-left: 20px; }
-        .feature .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-        .feature .links a { border: 1px solid var(--border); border-radius: 999px; padding: 4px 14px; font-size: .9rem; }
-        .feature .links a:hover { border-color: var(--accent-2); text-decoration: none; }
-        .feature img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); display: block; }
-
-        .code { position: relative; }
-        .code pre {
+        figure { margin: 0; }
+        figcaption { margin-top: 10px; font-size: .9rem; color: var(--muted); }
+        pre {
             margin: 0;
-            padding: 14px 16px;
+            padding: 18px;
             overflow-x: auto;
-            background: var(--bg);
+            background: #14171f;
+            color: #eeebe7;
             border: 1px solid var(--border);
-            border-radius: 10px;
-            font-size: .82rem;
-            line-height: 1.5;
-            color: var(--text);
+            border-radius: 6px;
+            font: .84rem/1.65 var(--mono);
         }
+        pre b { font-weight: 400; color: #ffb454; }
+        pre i { font-style: normal; color: #a3a8b8; }
+        .code { position: relative; margin-bottom: 20px; }
         .code button {
             position: absolute;
             top: 8px;
             right: 8px;
-            font: inherit;
-            font-size: .75rem;
-            padding: 2px 10px;
-            border-radius: 6px;
-            border: 1px solid var(--border);
-            background: var(--surface);
-            color: var(--muted);
+            padding: 5px 12px;
+            border-radius: 4px;
+            border: 1px solid #59607a;
+            background: #14171f;
+            color: #eeebe7;
+            font: .8rem/1.4 var(--mono);
             cursor: pointer;
         }
-        .code button:hover { color: var(--text); border-color: var(--accent-2); }
+        .code button:hover { border-color: #f0883e; }
 
-        @media (max-width: 760px) { .feature { grid-template-columns: minmax(0, 1fr); padding: 20px; } }
+        .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 56px; }
+        .pair > div { border-top: 3px solid var(--accent); padding-top: 18px; }
+        .pair h3 { font-size: 2.1rem; margin-bottom: 10px; overflow-wrap: anywhere; }
 
-        footer { color: var(--muted); font-size: .9rem; text-align: center; padding: 32px 16px; }
+        .rows { list-style: none; margin: 56px 0 0; padding: 0; }
+        .rows li { display: grid; grid-template-columns: 260px 1fr; gap: 4px 32px; padding: 14px 0; border-top: 1px solid var(--border); }
+        .rows li > :first-child { font-weight: 650; }
+        .rows li > :last-child { color: var(--muted); }
+        .rows.tight { margin-top: 0; }
+        .rows.tight li { grid-template-columns: 1fr auto; }
 
-        @media (max-width: 640px) {
-            .hero { flex-direction: column; text-align: center; padding-top: 40px; }
-            .socials { justify-content: center; }
-            h1 { font-size: 2.1rem; }
-            .blog { padding: 24px 20px; grid-template-columns: minmax(0, 1fr); }
-            .blog .batman { max-width: 280px; }
+        /* sites */
+        .sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 28px; }
+        .sites img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 14px; transition: transform .2s; }
+        .sites a:hover img { transform: translateY(-4px); }
+        .sites p { color: var(--muted); font-size: .97rem; margin: 6px 0 0; }
+        .sites p a { color: var(--text); }
+
+        /* blog */
+        .blog { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 48px; align-items: center; }
+        .blog img { display: block; width: 100%; height: auto; border-radius: 6px; transform: rotate(-2deg); transition: transform .3s; }
+        .blog a:hover img { transform: rotate(1deg) scale(1.02); }
+        .blog ul { list-style: none; margin: 0 0 22px; padding: 0; }
+        .blog li { padding: 11px 0; border-top: 1px solid var(--border); }
+        .blog li span { display: block; color: var(--muted); font-size: .95rem; }
+
+        /* talks */
+        .talks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-bottom: 40px; }
+        .talks img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-bottom: 14px; }
+        .talks p { color: var(--muted); margin: 6px 0 0; }
+        .talks p a { color: var(--text); }
+
+        footer { margin-top: 104px; padding: 32px 0 48px; border-top: 1px solid var(--border); color: var(--muted); font-size: .93rem; }
+        footer p { margin: 0 0 6px; }
+        .bat { display: inline-block; vertical-align: -.6em; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+        .bat:hover { color: var(--accent); }
+        .bat svg { display: block; width: 28px; height: 28px; fill: currentColor; }
+
+        @media (max-width: 820px) {
+            main > section { padding-top: 68px; }
+            .hero .wrap { flex-direction: column; gap: 22px; padding-top: 40px; }
+            .hero .avatar { width: 112px; height: 112px; }
+            .skyline { height: 230px; margin-top: 10px; }
+            .lead, .pair, .blog { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+            .sites { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; }
+            .rows li, .rows.tight li { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 520px) {
+            .sites, .talks { grid-template-columns: 1fr; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { transition: none !important; }
         }
     </style>
 </head>
 <body>
-<main>
-    <header class="hero">
-        <img src="images/avatar.png" alt="Portrait of Gerard Klijs" width="160" height="160">
+<a class="skip" href="#building">Skip to the projects</a>
+<header class="hero">
+    <div class="wrap">
+        <img class="avatar" src="images/avatar.png" alt="Portrait of Gerard" width="148" height="148">
         <div>
-            <h1>Gerard Klijs</h1>
-            <p class="role mono">software engineer @ <a href="https://www.alliander.com/" rel="nofollow">Alliander</a></p>
+            <h1>Gerard <span>Klijs-Nefkens</span></h1>
+            <p class="role">Software engineer at <a href="https://www.alliander.com/">Alliander</a></p>
             <p>
-                Java and Kotlin for most of my career, Rust and Clojure in my free time. APIs of many kinds:
-                REST, GraphQL, gRPC and async APIs on Kafka with Protobuf and Cloud Events.
+                Java and Kotlin for most of my career, Rust and Clojure in my own time. The thread through most of it
+                is event sourcing: keep what happened, and work out the rest from there.
             </p>
-            <nav class="socials" aria-label="Social links">
-                <a href="https://github.com/gklijs" rel="nofollow">GitHub</a>
-                <a href="https://www.linkedin.com/in/gerard-klijs-416b3744/" rel="nofollow">LinkedIn</a>
-                <a href="https://twitter.com/GKlijs" rel="nofollow">X</a>
-                <a href="https://dev.to/gklijs" rel="nofollow">Dev.to</a>
-                <a href="https://crates.io/crates/schema_registry_converter" rel="nofollow">crates.io</a>
-                <a href="mailto:info@gklijs.tech">info@gklijs.tech</a>
+            <p>
+                I'm from Den Bosch. That's the Sint-Jan down there. The rest of the skyline I made up.
+            </p>
+            <nav aria-label="Elsewhere">
+                <ul class="socials">
+                    <li><a rel="me" href="https://github.com/gklijs">GitHub</a></li>
+                    <li><a rel="me" href="https://www.linkedin.com/in/gerard-klijs-416b3744/">LinkedIn</a></li>
+                    <li><a rel="me" href="https://hachyderm.io/@gklijs">Mastodon</a></li>
+                    <li><a rel="me" href="https://x.com/gklijs">X</a></li>
+                    <li><a rel="me" href="https://dev.to/gklijs">Dev.to</a></li>
+                    <li><a href="mailto:info@gklijs.tech">info@gklijs.tech</a></li>
+                </ul>
             </nav>
         </div>
-    </header>
+    </div>
+    <svg class="skyline" viewBox="0 0 1600 320" preserveAspectRatio="xMidYMax slice">
+        <defs><linearGradient id="ray" gradientUnits="userSpaceOnUse" x1="762" y1="232" x2="1190" y2="-130"><stop stop-color="#ffe2ae" stop-opacity=".75"/><stop offset="1" stop-color="#ffe2ae" stop-opacity=".12"/></linearGradient></defs><path class="star" d="M690 -40h2v2h-2zM742 -210h2v2h-2zM808 -120h2v2h-2zM880 -260h2v2h-2zM935 20h2v2h-2zM1010 -215h2v2h-2zM1075 -60h2v2h-2zM1120 -240h2v2h-2zM1172 -20h2v2h-2zM1215 -160h2v2h-2zM1262 -250h2v2h-2zM1300 40h2v2h-2zM1352 -200h2v2h-2zM1385 -70h2v2h-2zM1440 -130h2v2h-2zM1490 -240h2v2h-2zM1530 0h2v2h-2zM1575 -170h2v2h-2zM620 30h2v2h-2zM560 -10h2v2h-2zM480 40h2v2h-2zM330 20h2v2h-2zM210 50h2v2h-2zM90 0h2v2h-2z"/>
+        <path class="far" d="M0 320V250V221l13 -14.3l13 14.3V219l22 -24.2l22 24.2V212h4v-7h4v-7h4v-7h4v7h4v7h4v7h4V217l19 -20.9l19 20.9V195h10.5v-12h14v12h10.5V184l13.5 -14.9l13.5 14.9V208h12.9v-12h17.2v12h12.9V208h4.6v-7h4.6v-7h4.6v-7h4.6v7h4.6v7h4.6v7h4.6V185h10.8v-12h14.4v12h10.8V216h5.1v-7h5.1v-7h5.1v-7h5.1v7h5.1v7h5.1v7h5.1V201h11.7v-12h15.6v12h11.7V190h4.3v-7h4.3v-7h4.3v-7h4.3v7h4.3v7h4.3v7h4.3V225h12.3v-12h16.4v12h12.3V191h5.1v-7h5.1v-7h5.1v-7h5.1v7h5.1v7h5.1v7h5.1V214h4.6v-7h4.6v-7h4.6v-7h4.6v7h4.6v7h4.6v7h4.6V188h4.7v-7h4.7v-7h4.7v-7h4.7v7h4.7v7h4.7v7h4.7V219h5.1v-7h5.1v-7h5.1v-7h5.1v7h5.1v7h5.1v7h5.1V215l14 -15.4l14 15.4V203l16 -17.6l16 17.6V214h5v-7h5v-7h5v-7h5v7h5v7h5v7h5V220h4.4v-7h4.4v-7h4.4v-7h4.4v7h4.4v7h4.4v7h4.4V183l19.5 -21.5l19.5 21.5V219h9.3v-12h12.4v12h9.3V182h5.4v-7h5.4v-7h5.4v-7h5.4v7h5.4v7h5.4v7h5.4V197h5.4v-7h5.4v-7h5.4v-7h5.4v7h5.4v7h5.4v7h5.4V189l16.5 -18.2l16.5 18.2V224l21.5 -23.7l21.5 23.7V202h13.5v-12h18v12h13.5V190l18 -19.8l18 19.8V190h4.1v-7h4.1v-7h4.1v-7h4.1v7h4.1v7h4.1v7h4.1V225l19.5 -21.5l19.5 21.5V205h10.2v-12h13.6v12h10.2V200h12.6v-12h16.8v12h12.6V185h12.3v-12h16.4v12h12.3V208h13.2v-12h17.6v12h13.2V183l16.5 -18.2l16.5 18.2V197h9v-12h12v12h9V188h6.3v-7h6.3v-7h6.3v-7h6.3v7h6.3v7h6.3v7h6.3V187l14 -15.4l14 15.4V209h4.9v-7h4.9v-7h4.9v-7h4.9v7h4.9v7h4.9v7h4.9V208h8.4v-12h11.2v12h8.4V190l18.5 -20.4l18.5 20.4V212l13.5 -14.9l13.5 14.9V219h4.9v-7h4.9v-7h4.9v-7h4.9v7h4.9v7h4.9v7h4.9V189h4.4v-7h4.4v-7h4.4v-7h4.4v7h4.4v7h4.4v7h4.4V182h10.8v-12h14.4v12h10.8V320z"/>
+        <path class="dom" id="sint-jan" transform="translate(812 262)" d="M0 0V-98h3v-8h3v8h30v-8h3v8h3V0z M8 -98v-10h4v-20h3c-1-5 0-8 3-11c2-2 2-4 2-7h2l1-24 1 24h2c0 3 0 5 2 7c3 3 4 6 3 11h3v20h4v10z M42 0V-44H150V0z M42 -44l4-30H150v30z M45.8 -30V-72l2.2-15 2.2 15V-30z M59.2 -30V-72l2.2-15 2.2 15V-30z M72.6 -30V-72l2.2-15 2.2 15V-30z M86 -30V-72l2.2-15 2.2 15V-30z M99.4 -30V-72l2.2-15 2.2 15V-30z M112.8 -30V-72l2.2-15 2.2 15V-30z M126.2 -30V-72l2.2-15 2.2 15V-30z M139.6 -30V-72l2.2-15 2.2 15V-30z M148 0V-72l22-34 22 34V0z M145 0V-80l3-15 3 15V0z M189 0V-80l3-15 3 15V0z M169 -104v-12h2v12z M152 -74V-112h36V-74z M150 -110l2.500-15 2.500 15z M185 -110l2.500-15 2.500 15z M156 -112c-1-10 3-16 8-20v-12h2c0-5 1-8 3-10l1-22 1 22c2 2 3 5 3 10h2v12c5 4 9 10 8 20z M192 0V-44H262V0z M192 -44V-74H250l14 30z M262 0V-34c8 0 16 3 20 9V0z M199.8 -26V-72l2.200-14 2.200 14V-26z M211.8 -26V-72l2.200-14 2.200 14V-26z M223.8 -26V-72l2.200-14 2.200 14V-26z M235.8 -26V-72l2.200-14 2.200 14V-26z M247.8 -26V-72l2.200-14 2.200 14V-26z M259.8 -26V-72l2.200-14 2.200 14V-26z M272 0V-36l2-11 2 11V0z M281 0V-28l2-10 2 10V0z"/>
+        <path class="mid" d="M0 320V260V229h9v-12h12v12h9V238l16.5 -18.2l16.5 18.2V248l24 -26.4l24 26.4V241h5.9v-7h5.9v-7h5.9v-7h5.9v7h5.9v7h5.9v7h5.9V245h6.4v-7h6.4v-7h6.4v-7h6.4v7h6.4v7h6.4v7h6.4V238h15v-12h20v12h15V234h7.3v-7h7.3v-7h7.3v-7h7.3v7h7.3v7h7.3v7h7.3V240h7v-7h7v-7h7v-7h7v7h7v7h7v7h7V225h11.4v-12h15.2v12h11.4V237h5.9v-7h5.9v-7h5.9v-7h5.9v7h5.9v7h5.9v7h5.9V231l25.5 -28.1l25.5 28.1V232h4.4v-7h4.4v-7h4.4v-7h4.4v7h4.4v7h4.4v7h4.4V243h4.4v-7h4.4v-7h4.4v-7h4.4v7h4.4v7h4.4v7h4.4V226h5.4v-7h5.4v-7h5.4v-7h5.4v7h5.4v7h5.4v7h5.4V246h7.1v-7h7.1v-7h7.1v-7h7.1v7h7.1v7h7.1v7h7.1V253h9v-12h12v12h9V232l18 -19.8l18 19.8V251h9.6v-12h12.8v12h9.6V246h11.1v-12h14.8v12h11.1V243h10.5v-12h14v12h10.5V249h9.9v-12h13.2v12h9.9V243h6.3v-7h6.3v-7h6.3v-7h6.3v7h6.3v7h6.3v7h6.3V242l16 -17.6l16 17.6V235h6.6v-7h6.6v-7h6.6v-7h6.6v7h6.6v7h6.6v7h6.6V250h9.6v-12h12.8v12h9.6V243l19.5 -21.5l19.5 21.5V246l17 -18.7l17 18.7V243l21 -23.1l21 23.1V229l26 -28.6l26 28.6V236l16.5 -18.2l16.5 18.2V228l18 -19.8l18 19.8V252l19.5 -21.5l19.5 21.5V234h5.6v-7h5.6v-7h5.6v-7h5.6v7h5.6v7h5.6v7h5.6V253h11.7v-12h15.6v12h11.7V238h7.4v-7h7.4v-7h7.4v-7h7.4v7h7.4v7h7.4v7h7.4V239h10.5v-12h14v12h10.5V253h7v-7h7v-7h7v-7h7v7h7v7h7v7h7V231h6.3v-7h6.3v-7h6.3v-7h6.3v7h6.3v7h6.3v7h6.3V250h4.6v-7h4.6v-7h4.6v-7h4.6v7h4.6v7h4.6v7h4.6V250l24.5 -27l24.5 27V234l27 -29.7l27 29.7V320z"/>
+        <path class="near" d="M0 320V222H165V252h107.8v-26h2v26H319V257h28.6v-14h14v14H462V260H574V250H729V250H907V250H1036V236h31.8v-14h14v14H1195V258h36.4v-14h14v14H1377V247H1538V223H1658V320z"/>
+        <g class="signal" id="signal" role="button" tabindex="0" aria-label="A searchlight, switched off">
+            <g class="beam"><path fill="url(#ray)" d="M757 225L1141 -171L1239 -89L773 235z"/></g>
+            <g class="cloud"><ellipse cx="1190" cy="-130" rx="88" ry="52" fill="#f7dfb4"/><path fill="#1a151f" transform="translate(1190 -130) scale(1.36)" d="M0 -11L3.5 -18L6 -8C12 -6 20 -9 21 -19C36 -15 47 -5 50 10C43 3 36 3 31 10C26 3 17 3 13 12C9 9 3 12 0 22C-3 12 -9 9 -13 12C-17 3 -26 3 -31 10C-36 3 -43 3 -50 10C-47 -5 -36 -15 -21 -19C-20 -9 -12 -6 -6 -8L-3.5 -18L0 -11z"/></g>
+            <path class="lamp" d="M752 250v-5h20v5zM759 246v-9h6v9zM748 236l14-15 14 12-13 14c-6 3-15-3-15-11z"/>
+            <ellipse class="glass" cx="769" cy="227" rx="9.5" ry="3" transform="rotate(41 769 227)"/>
+            <rect class="hit" x="732" y="200" width="60" height="60" fill="transparent"/>
+        </g>
+        <path class="lit" d="M42 236h6v8h-6zM57 253h6v8h-6zM87 253h6v8h-6zM57 270h6v8h-6zM57 304h6v8h-6zM147 304h6v8h-6zM267 283h6v8h-6zM282 283h6v8h-6zM237 300h6v8h-6zM549 291h6v8h-6zM891 264h6v8h-6zM846 298h6v8h-6zM934 264h6v8h-6zM1009 264h6v8h-6zM934 281h6v8h-6zM1009 281h6v8h-6zM964 298h6v8h-6zM1009 298h6v8h-6zM1153 250h6v8h-6zM1153 267h6v8h-6zM1123 301h6v8h-6zM1207 272h6v8h-6zM1464 261h6v8h-6zM1640 237h6v8h-6zM1595 271h6v8h-6zM1580 305h6v8h-6z"/><path class="lit dim" d="M72 236h6v8h-6zM117 236h6v8h-6zM237 266h6v8h-6zM504 291h6v8h-6zM676 281h6v8h-6zM691 281h6v8h-6zM846 281h6v8h-6zM994 264h6v8h-6zM919 281h6v8h-6zM979 281h6v8h-6zM1093 284h6v8h-6zM1357 272h6v8h-6zM1222 289h6v8h-6zM1282 289h6v8h-6zM1267 306h6v8h-6zM1404 278h6v8h-6zM1494 295h6v8h-6z"/><path class="lit cold" d="M72 287h6v8h-6zM267 266h6v8h-6zM252 300h6v8h-6zM631 298h6v8h-6zM676 298h6v8h-6zM876 298h6v8h-6zM1048 284h6v8h-6zM1550 305h6v8h-6z"/>
+    </svg>
+</header>
 
-    <a class="blog" href="https://blog.gklijs.tech/">
-        <img class="batman" src="images/batman.webp" alt="LEGO Batman with a grappling gun, aimed at you" width="632" height="421" loading="lazy">
-        <div class="text">
-        <div class="prompt mono">$ cd blog<span class="cursor">_</span></div>
-        <h2>Words I typed, now with syntax highlighting</h2>
-        <p>Notes on Kafka, Rust, event sourcing and whatever bug ate my afternoon. Occasionally correct, always compiled. I'm Batman, and so is my cape's CSS.</p>
-        <span class="go">Grapple over to the blog</span>
-        </div>
-    </a>
-
-    <h2 class="section">Projects</h2>
-    <section class="feature">
-        <div>
-            <p class="kicker mono">featured · pre-1.0 · MIT OR Apache-2.0</p>
-            <h3>skilj</h3>
-            <p>
-                A Rust library for event-sourced applications on Postgres. Define events and commands, and skilj
-                handles storage, consistency checks, and GraphQL and REST APIs.
-            </p>
-            <ul>
-                <li>Dynamic Consistency Boundaries: a command is decided against only the events it shares tags with, not a whole aggregate.</li>
-                <li>Per-person encryption and blind tags, so personal data can be forgotten.</li>
-                <li>Projections, snapshots, schedules, and bridges to Kafka, AMQP, NATS and Temporal.</li>
-            </ul>
-            <p>Try it with only Rust installed, no database to set up:</p>
-            <div class="code">
-                <pre id="skilj-cmd"><code>cargo install cargo-generate
-cargo generate --git https://github.com/gklijs/SkilJ.git \
+<main>
+    <section id="building" class="wrap">
+        <h2>What I'm building</h2>
+        <div class="lead">
+            <div>
+                <h3>skilj</h3>
+                <p>
+                    A Rust library for event-sourced applications on Postgres, made for software that people and AI
+                    agents work in together. You define the events and commands. skilj does the storage, the
+                    consistency checks, and the GraphQL and REST APIs.
+                </p>
+                <ul>
+                    <li>A command is checked against the events it shares tags with, not against a whole aggregate.</li>
+                    <li>Everyone sees only what their permissions allow, and that includes the agents.</li>
+                    <li>Personal data is encrypted per person, so it can be forgotten without rewriting history.</li>
+                    <li>It has bridges to Kafka, AMQP, NATS and Temporal.</li>
+                </ul>
+                <p class="muted">The name is Swedish for "separate", and an anagram of Klijs.</p>
+                <p class="links">
+                    <a class="go" href="https://skilj.dev/">See skilj.dev</a>
+                    <a href="https://docs.skilj.dev/">Documentation</a>
+                    <a href="https://github.com/gklijs/SkilJ">GitHub</a>
+                    <a href="https://crates.io/crates/skilj">crates.io</a>
+                </p>
+            </div>
+            <div>
+                <p>Try it with only Rust installed. There's no database to set up.</p>
+                <div class="code">
+                    <pre id="skilj-cmd" tabindex="0" aria-label="Commands to try skilj">cargo install cargo-generate
+cargo generate \
+  --git https://github.com/gklijs/SkilJ.git \
   templates/skilj-template --name my-wallet
-cd my-wallet &amp;&amp; cargo run --bin server</code></pre>
-                <button type="button" id="copy-skilj" class="mono">copy</button>
-            </div>
-            <div class="links">
-                <a href="https://github.com/gklijs/SkilJ" rel="nofollow">GitHub</a>
-                <a href="https://crates.io/crates/skilj" rel="nofollow">crates.io</a>
-                <a href="https://docs.rs/skilj" rel="nofollow">docs.rs</a>
+cd my-wallet &amp;&amp; cargo run --bin server</pre>
+                    <button type="button" id="copy-skilj">copy</button>
+                </div>
+                <figure>
+                    <pre tabindex="0" aria-label="Answers from the wallet server"><i># deposit 100</i>
+{"accepted":<b>true</b>,"triggeredEventSequences":[0]}
+
+<i># withdraw 500</i>
+{"accepted":<b>false</b>,"rejectionReason":
+ <b>"wallet w1 has balance 100, cannot withdraw 500"</b>}
+
+<i># withdraw 30</i>
+{"accepted":<b>true</b>,"triggeredEventSequences":[1]}</pre>
+                    <figcaption>What your new wallet says back, slightly shortened.</figcaption>
+                </figure>
             </div>
         </div>
-        <img src="images/skilj-quickstart.gif" alt="A generated skilj project starting with its own embedded Postgres, then accepting a deposit, rejecting a withdrawal larger than the balance, and accepting a smaller one" loading="lazy">
+
+        <div class="pair">
+            <div>
+                <h3>vados</h3>
+                <p>
+                    A static site generator for Markdown blogs, personal sites and event calendars, with Bulma for the
+                    looks. It builds my blog, skilj.dev and the news sites below.
+                </p>
+                <p class="links">
+                    <a href="https://vados.gklijs.tech/">Documentation</a>
+                    <a href="https://github.com/gklijs/vados">GitHub</a>
+                </p>
+            </div>
+            <div>
+                <h3>schema_<wbr>registry_<wbr>converter</h3>
+                <p>
+                    A Rust crate to read and write Avro, Protobuf and JSON Schema on Kafka with the Confluent Schema
+                    Registry. Eight years old, and close to 8 million downloads.
+                </p>
+                <p class="links">
+                    <a href="https://crates.io/crates/schema_registry_converter">crates.io</a>
+                    <a href="https://github.com/gklijs/schema_registry_converter">GitHub</a>
+                </p>
+            </div>
+        </div>
+
+        <ul class="rows">
+            <li>
+                <a href="https://github.com/gklijs/skilj-clj">skilj-clj</a>
+                <span>skilj in Clojure, on the same database layout, so Rust and Clojure services can share one database.</span>
+            </li>
+            <li>
+                <span>swamp extensions</span>
+                <span>
+                    For automating things with <a href="https://swamp-club.com/">swamp</a>:
+                    <a href="https://swamp-club.com/extensions/@gklijs/beeper">Beeper</a>,
+                    <a href="https://swamp-club.com/extensions/@gklijs/linkedin">LinkedIn</a>,
+                    <a href="https://swamp-club.com/extensions/@gklijs/axoniq">AxonIQ</a>,
+                    <a href="https://swamp-club.com/extensions/@gklijs/vados">vados</a> and
+                    <a href="https://swamp-club.com/extensions/@gklijs/skilj">skilj</a>.
+                </span>
+            </li>
+            <li>
+                <a href="https://github.com/gklijs/bkes">BKES</a>
+                <span>An event store backed by Kafka, with a gRPC API.</span>
+            </li>
+            <li>
+                <a href="https://github.com/gklijs/ksqlDB-GraphQL-poc/tree/just-persons">ksqlDB GraphQL PoC</a>
+                <span>A simple setup that shows how to use ksqlDB with GraphQL.</span>
+            </li>
+            <li>
+                <a href="https://github.com/gklijs/kotlin-coroutines-demo">Kotlin coroutines demo</a>
+                <span>Simulates different kinds of API calls, and handles them nicely with coroutines.</span>
+            </li>
+        </ul>
     </section>
-    <div class="grid">
-        <a class="card" href="https://github.com/gklijs/schema_registry_converter" rel="nofollow">
-            <h3>schema_registry_converter</h3>
-            <p>Rust crate for Confluent Schema Registry, with Avro, Protobuf and JSON Schema, async and blocking.</p>
-            <div class="tags"><span>Rust</span><span>Kafka</span></div>
-        </a>
-        <a class="card" href="https://github.com/gklijs/bkes" rel="nofollow">
-            <h3>BKES</h3>
-            <p>Binary Kafka backed Event Store, with a gRPC API.</p>
-            <div class="tags"><span>Rust</span><span>gRPC</span><span>Kafka</span></div>
-        </a>
-        <a class="card" href="https://www.pokequiz.gklijs.tech/" rel="nofollow">
-            <h3>Pokequiz</h3>
-            <p>A little quiz about Pokémon, made for fun.</p>
-            <div class="tags"><span>Web</span><span>Bulma</span></div>
-        </a>
-        <a class="card" href="https://bass.gklijs.tech/" rel="nofollow">
-            <h3>Bass progress</h3>
-            <p>Tracking my bass progression, or stagnation.</p>
-            <div class="tags"><span>🎸</span><span>progress, or stagnation</span></div>
-        </a>
-        <a class="card" href="https://github.com/gklijs/ksqlDB-GraphQL-poc/tree/just-persons" rel="nofollow">
-            <h3>ksqlDB GraphQL PoC</h3>
-            <p>A simple setup showing how ksqlDB can be used with GraphQL.</p>
-            <div class="tags"><span>Rust</span><span>GraphQL</span><span>Kafka</span></div>
-        </a>
-        <a class="card" href="https://github.com/gklijs/kotlin-coroutines-demo" rel="nofollow">
-            <h3>Kotlin coroutines demo</h3>
-            <p>Simulating different kinds of API calls, and handling them nicely with coroutines.</p>
-            <div class="tags"><span>Kotlin</span></div>
-        </a>
-    </div>
 
-    <h2 class="section">Talks</h2>
-    <div class="grid">
-        <div class="card talk-video">
-            <a href="https://www.youtube.com/watch?v=cZeon-ZvVyk" rel="nofollow">
-                <img src="images/graphqlconf-2023.jpg" alt="Video thumbnail of the talk GraphQL and CQRS, a Perfect Fit?" loading="lazy">
-            </a>
+    <section id="sites" class="wrap">
+        <h2>Sites I keep running</h2>
+        <div class="sites">
             <div>
-                <h3><a href="https://www.youtube.com/watch?v=cZeon-ZvVyk" rel="nofollow">GraphQL and CQRS, a perfect fit?</a></h3>
-                <p>GraphQLConf and GraphQL Summit 2023. <a href="https://static.sched.com/hosted_files/graphqlconf23/63/GraphQL+CQRS.pdf" rel="nofollow">Slides</a></p>
+                <a href="https://neurodiversity.gklijs.tech/" tabindex="-1" aria-hidden="true"><img src="images/sites/neurodiversity.webp" alt="" width="640" height="400" loading="lazy"></a>
+                <h3>Neurodiversity news</h3>
+                <p>A daily digest, summarised by AI on my own machine and always linked to the source. In <a href="https://neurodiversity.gklijs.tech/">English</a> and <a href="https://neurodiversiteit.gklijs.tech/" hreflang="nl" lang="nl">Nederlands</a>.</p>
+            </div>
+            <div>
+                <a href="https://basic-income.gklijs.tech/" tabindex="-1" aria-hidden="true"><img src="images/sites/basic-income.webp" alt="" width="640" height="400" loading="lazy"></a>
+                <h3>Basic income news</h3>
+                <p>The same newsroom, on basic income. In <a href="https://basic-income.gklijs.tech/">English</a> and <a href="https://basisinkomen.gklijs.tech/" hreflang="nl" lang="nl">Nederlands</a>.</p>
+            </div>
+            <div>
+                <a href="https://proneurodiversiteit.nl/" tabindex="-1" aria-hidden="true"><img src="images/sites/pro-neurodiversiteit.webp" alt="" width="640" height="400" loading="lazy"></a>
+                <h3><a href="https://proneurodiversiteit.nl/" hreflang="nl">PRO Neurodiversiteit</a></h3>
+                <p>Site and event calendar for a network within the Dutch party PRO, by and for neurodivergent people. I help maintain it.</p>
+            </div>
+            <div>
+                <a href="https://gameoflife3d.gklijs.tech/" tabindex="-1" aria-hidden="true"><img src="images/sites/game-of-life.webp" alt="" width="640" height="400" loading="lazy"></a>
+                <h3><a href="https://gameoflife3d.gklijs.tech/">Game of life, in 3D</a></h3>
+                <p>What happens when you finish the Rust and WebAssembly book and keep going.</p>
+            </div>
+            <div>
+                <a href="https://www.pokequiz.gklijs.tech/" tabindex="-1" aria-hidden="true"><img src="images/sites/pokequiz.webp" alt="" width="640" height="400" loading="lazy"></a>
+                <h3><a href="https://www.pokequiz.gklijs.tech/">Pokequiz</a></h3>
+                <p>A little quiz about Pokémon, made for fun.</p>
+            </div>
+            <div>
+                <a href="https://bass.gklijs.tech/" tabindex="-1" aria-hidden="true"><img src="images/sites/bass.webp" alt="" width="640" height="400" loading="lazy"></a>
+                <h3><a href="https://bass.gklijs.tech/">Bass progress</a></h3>
+                <p>Tracking my bass progression, or stagnation.</p>
             </div>
         </div>
-        <a class="card talk-video" href="https://www.youtube.com/watch?v=EN73NiR8xZI" rel="nofollow">
-            <img src="images/graphql-summit.jpg" alt="Video thumbnail of the GraphQL Summit 2019 talk" loading="lazy">
-            <div>
-                <h3>GraphQL Summit 2019</h3>
-                <p>Using GraphQL with Apache Kafka.</p>
-            </div>
-        </a>
-        <div class="card">
-            <h3>Kafka Summit 2020 &amp; 2021</h3>
-            <p>Also presented at both editions, and at some other events.</p>
-        </div>
-    </div>
+    </section>
 
-    <h2 class="section">Writing</h2>
-    <ul class="plain">
-        <li><a href="https://blog.gklijs.tech/" rel="nofollow">blog.gklijs.tech</a> <span>my own blog</span></li>
-        <li><a href="https://www.confluent.io/blog/getting-started-with-rust-and-kafka/" rel="nofollow">Getting started with Rust and Kafka</a> <span>Confluent</span></li>
-        <li><a href="https://www.confluent.io/blog/intro-to-graphql-an-api-for-kafka-data/" rel="nofollow">Intro to GraphQL, an API for Kafka data</a> <span>Confluent</span></li>
-        <li><a href="https://blog.openweb.nl/blog/confluent-schema-registry-and-rust" rel="nofollow">Confluent Schema Registry and Rust</a> <span>Open Web</span></li>
-        <li><a href="https://dev.to/gklijs" rel="nofollow">More posts on Dev.to</a></li>
-    </ul>
+    <section id="blog" class="wrap blog">
+        <a href="https://blog.gklijs.tech/photos/2026/batman-grappling-gun"><img src="images/batman.webp" alt="LEGO Batman with a grappling gun, aimed at you" width="632" height="421" loading="lazy"></a>
+        <div>
+            <h2>Words I typed, now with syntax highlighting</h2>
+            <p>Event sourcing, Rust, AI and whatever bug ate my afternoon. Also photos. Occasionally correct, always compiled.</p>
+            <ul>
+                <li><a href="https://blog.gklijs.tech/tech/2026/the-factory-does-not-commit">The factory doesn't commit</a><span>Running a software factory, and why git commit stays manual</span></li>
+                <li><a href="https://blog.gklijs.tech/tech/2026/replace-the-newsroom">Replacing the newsroom with one workflow</a><span>How the news digests get made</span></li>
+                <li><a href="https://blog.gklijs.tech/tech/2026/why-skilj-has-no-aggregates">Why skilj has no aggregates</a><span>Dynamic Consistency Boundaries, and what they cost</span></li>
+                <li><a href="https://blog.gklijs.tech/tech/2026/skilj-and-security">Skyhooks, cranes and a library I didn't write</a><span>What still holds when AI wrote much of the code</span></li>
+            </ul>
+            <a class="go" href="https://blog.gklijs.tech/">Grapple over to the blog</a>
+        </div>
+    </section>
+
+    <section id="talks" class="wrap">
+        <h2>Talks and other writing</h2>
+        <div class="talks">
+            <div>
+                <a href="https://www.youtube.com/watch?v=cZeon-ZvVyk" tabindex="-1" aria-hidden="true"><img src="images/graphqlconf-2023.jpg" alt="" width="480" height="360" loading="lazy"></a>
+                <h3><a href="https://www.youtube.com/watch?v=cZeon-ZvVyk">GraphQL and CQRS, a perfect fit?</a></h3>
+                <p>GraphQLConf and GraphQL Summit 2023. <a href="https://web.archive.org/web/20251224064750/https://static.sched.com/hosted_files/graphqlconf23/63/GraphQL+CQRS.pdf">Slides</a></p>
+            </div>
+            <div>
+                <a href="https://www.youtube.com/watch?v=EN73NiR8xZI" tabindex="-1" aria-hidden="true"><img src="images/graphql-summit.jpg" alt="" width="480" height="360" loading="lazy"></a>
+                <h3><a href="https://www.youtube.com/watch?v=EN73NiR8xZI">Using GraphQL with Apache Kafka</a></h3>
+                <p>GraphQL Summit 2019.</p>
+            </div>
+        </div>
+        <ul class="rows tight">
+            <li><a href="https://bobkonf.de/2021/klijs.html">Event in, events out?</a> <span>Tutorial, BOB 2021</span></li>
+            <li><span>Kafka Summit</span> <span>Speaker in 2020 and 2021</span></li>
+            <li><a href="https://www.confluent.io/blog/getting-started-with-rust-and-kafka/">Getting started with Rust and Kafka</a> <span>Confluent</span></li>
+            <li><a href="https://www.confluent.io/blog/intro-to-graphql-an-api-for-kafka-data/">Intro to GraphQL, an API for Kafka data</a> <span>Confluent</span></li>
+            <li><a href="https://web.archive.org/web/20240304121719/https://blog.openweb.nl/blog/confluent-schema-registry-and-rust">Confluent Schema Registry and Rust</a> <span>Open Web, archived</span></li>
+        </ul>
+    </section>
 </main>
-<footer>© Gerard Klijs · Batman photo from the <a href="https://blog.gklijs.tech/">blog</a> · no capes were harmed</footer>
+
+<footer>
+    <div class="wrap">
+        <p>© Gerard Klijs-Nefkens. No capes were harmed.
+            <button type="button" class="bat" aria-label="Bat"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.2l.9-1.9.5 2.3c1.6-.8 4.6-1.1 8.6.5-1.5 1-2.3 2.6-2.3 4.5-1.1-.9-2.5-.9-3.6 0-.8.6-1.2 1.5-1.6 2.6L13.2 17h-2.4l-.9-2.3c-.4-1.1-.8-2-1.6-2.6-1.1-.9-2.5-.9-3.6 0 0-1.9-.8-3.5-2.3-4.5 4-1.6 7-1.3 8.6-.5l.5-2.3z"/></svg></button>
+        </p>
+        <p>Batman and the Joker belong to DC, the photo is from <a href="https://blog.gklijs.tech/photos/2026/batman-grappling-gun">my blog</a>.</p>
+        <p>No cookies. Visits are counted anonymously with Cloudflare Web Analytics.</p>
+    </div>
+</footer>
 <script>
-    document.getElementById("copy-skilj").addEventListener("click", function (e) {
-        var btn = e.currentTarget;
-        navigator.clipboard.writeText(document.getElementById("skilj-cmd").innerText).then(function () {
-            btn.textContent = "copied";
-            setTimeout(function () { btn.textContent = "copy"; }, 1500);
+    (function () {
+        document.getElementById("copy-skilj").addEventListener("click", function (e) {
+            var btn = e.currentTarget;
+            navigator.clipboard.writeText(document.getElementById("skilj-cmd").textContent).then(function () {
+                btn.textContent = "copied";
+                setTimeout(function () { btn.textContent = "copy"; }, 1500);
+            });
         });
-    });
+
+        // Nothing to see here. Move along, citizen.
+        var signal = document.getElementById("signal");
+        function answer() {
+            signal.classList.add("on");
+            import("./game/play.js").then(function (game) { game.open(); }).catch(function (e) {
+                console.warn("The Batmobile won't start:", e);
+            }).finally(function () { signal.classList.remove("on"); });
+        }
+        signal.addEventListener("click", answer);
+        signal.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (!e.repeat) answer(); }
+        });
+        document.querySelector(".bat").addEventListener("click", answer);
+
+        var typed = "";
+        document.addEventListener("keydown", function (e) {
+            if (e.key.length !== 1 || e.ctrlKey || e.metaKey || e.altKey) return;
+            typed = (typed + e.key.toLowerCase()).slice(-6);
+            if (typed === "batman") answer();
+        });
+        if (location.hash === "#rooftops") answer();
+        console.log("%cI'm not wearing hockey pads. Type batman.", "font-weight:bold");
+    })();
 </script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8cefb9994e0944ed971a6c0ff7f41f16"}'></script>
 </body>
 </html>

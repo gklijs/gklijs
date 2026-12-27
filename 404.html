@@ -3,24 +3,29 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Not found · Gerard Klijs</title>
+    <title>Not found · Gerard Klijs-Nefkens</title>
+    <meta name="theme-color" content="#0a0d16">
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
     <style>
-        :root { --bg: #0d1117; --text: #e6edf3; --muted: #8b949e; --accent: #f0883e; --link: #58a6ff; color-scheme: dark; }
-        @media (prefers-color-scheme: light) {
-            :root { --bg: #f6f8fa; --text: #1f2328; --muted: #59636e; --accent: #c2410c; --link: #0969da; color-scheme: light; }
-        }
-        body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 16px;
-               background: var(--bg); color: var(--text); font: 17px/1.6 system-ui, sans-serif; }
-        h1 { font: 700 3rem ui-monospace, Menlo, Consolas, monospace; color: var(--accent); margin: 0 0 8px; }
-        p { color: var(--muted); }
-        a { color: var(--link); }
+        @font-face { font-family: "Big Shoulders Display"; src: url("/fonts/big-shoulders-display.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+        :root { color-scheme: dark; }
+        body { margin: 0; min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 16px; box-sizing: border-box;
+               background: #0a0d16 linear-gradient(#0a0d16, #1a1b2e 55%, #5b2f2c 88%, #c0622f) fixed; color: #f4f0ea; font: 17px/1.6 system-ui, sans-serif; }
+        h1 { font: 800 clamp(7rem, 30vw, 14rem)/.85 "Big Shoulders Display", "Arial Narrow", system-ui, sans-serif; margin: 0 0 20px; }
+        p { margin: 0 0 12px; }
+        a { color: inherit; text-decoration-color: #f0883e; text-underline-offset: .2em; }
+        a:hover { text-decoration-thickness: 3px; }
+        :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
     </style>
 </head>
 <body>
 <main>
     <h1>404</h1>
     <p>Even Batman couldn't find this page.</p>
-    <p><a href="/">Back to the Batcave</a></p>
+    <p><a href="/">Back to the Batcave</a>, or <a href="/#rooftops">look for it from the rooftops</a>.</p>
 </main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8cefb9994e0944ed971a6c0ff7f41f16"}'></script>
 </body>
 </html>
